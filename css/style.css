@@ -1098,11 +1098,11 @@ footer a { text-decoration: none; }
 }
 .featured-guide:hover { transform: translateY(-4px); box-shadow: 0 26px 50px -26px rgba(44, 94, 47, .35); }
 @media (min-width: 860px) {
-  .featured-guide { grid-template-columns: 360px minmax(0, 1fr); }
+  .featured-guide { grid-template-columns: 300px minmax(0, 1fr); }
 }
-.featured-guide__media { background: #f3eee7; max-height: 420px; overflow: hidden; }
-.featured-guide__media img { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
-.featured-guide__body { padding: 32px 32px 34px; display: flex; flex-direction: column; align-items: flex-start; }
+.featured-guide__media { aspect-ratio: 2 / 3; background: #f3eee7; overflow: hidden; }
+.featured-guide__media img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+.featured-guide__body { padding: 32px 32px 34px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
 @media (max-width: 640px) { .featured-guide__body { padding: 24px 20px 26px; } }
 .featured-guide__body h2 {
   font-family: 'Playfair Display', serif;
@@ -1153,8 +1153,8 @@ footer a { text-decoration: none; }
   border-color: #cfe0ca;
   box-shadow: 0 20px 40px -24px rgba(44, 94, 47, .32);
 }
-.guide-card__media { aspect-ratio: 4 / 5; overflow: hidden; background: #f3eee7; }
-.guide-card__media img { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
+.guide-card__media { aspect-ratio: 2 / 3; overflow: hidden; background: #f3eee7; }
+.guide-card__media img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
 .guide-card__body { padding: 20px 20px 22px; display: flex; flex-direction: column; flex: 1; }
 .guide-card__cat {
   font-size: 10.5px;
