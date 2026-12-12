@@ -1,3 +1,5 @@
+function trackEvent(name, params){try{if(typeof gtag==='function')gtag('event',name,params||{});}catch(e){}}
+
 document.addEventListener("DOMContentLoaded", () => {
   const mobileMenuBtn = document.getElementById("mobileMenuBtn");
   const mobileMenuPanel = document.getElementById("mobileMenuPanel");
@@ -40,6 +42,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // FAQ accordion
   initFaqAccordion();
+
+  // Basic conversion tracking
+  document.querySelectorAll('a[href*="wa.me"]').forEach((a) => {
+    a.addEventListener('click', () => trackEvent('whatsapp_click', { link_url: a.href, page: window.location.pathname }));
+  });
+  document.querySelectorAll('a[href*="rzp.io"]').forEach((a) => {
+    a.addEventListener('click', () => trackEvent('buy_click', { link_url: a.href, page: window.location.pathname }));
+  });
 
   // Homepage customer feedback carousel
   initReviewCarousel();
@@ -324,3 +334,163 @@ function initFaqAccordion() {
     });
   });
 }
+function initHairAdvisor() {
+  const fab = document.getElementById('advisorFab');
+  const panel = document.getElementById('advisorPanel');
+  const closeBtn = document.getElementById('advisorClose');
+  const messages = document.getElementById('advisorMessages');
+  const actions = document.getElementById('advisorActions');
+  if (!fab || !panel || !messages || !actions) return;
+
+  const openButtons = [fab, ...Array.from(document.querySelectorAll('#openAdvisorFromPage, [data-open-advisor]'))];
+  const state = { step: 0, concern: null, goal: null, preference: null };
+
+  function track(eventName, params) {
+    try { if (typeof gtag === 'function') gtag('event', eventName, params || {}); } catch (e) {}
+  }
+
+  function openPanel() {
+    panel.hidden = false;
+    fab.setAttribute('aria-expanded', 'true');
+    fab.style.display = 'none';
+    if (!messages.dataset.started) {
+      messages.dataset.started = '1';
+      start();
+    }
+    track('advisor_open', { page: window.location.pathname });
+  }
+  function closePanel() {
+    panel.hidden = true;
+    fab.setAttribute('aria-expanded', 'false');
+    fab.style.display = '';
+  }
+
+  openButtons.forEach((btn) => btn.addEventListener('click', (e) => {
+    if (btn.id === 'advisorFab') { e.preventDefault(); panel.hidden ? openPanel() : closePanel(); return; }
+    e.preventDefault();
+    openPanel();
+  }));
+  if (closeBtn) closeBtn.addEventListener('click', closePanel);
+
+  function addMsg(text, who) {
+    const div = document.createElement('div');
+    div.className = 'advisor-msg ' + (who === 'user' ? 'advisor-msg--user' : 'advisor-msg--bot');
+    div.innerHTML = text;
+    messages.appendChild(div);
+    messages.scrollTop = messages.scrollHeight;
+  }
+  function setActions(options) {
+    actions.innerHTML = '';
+    options.forEach((opt) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'advisor-chip';
+      b.textContent = opt.label;
+      b.addEventListener('click', opt.onClick);
+      actions.appendChild(b);
+    });
+  }
+  function clearActions() { actions.innerHTML = ''; }
+
+  function start() {
+    state.step = 0; state.concern = null; state.goal = null; state.preference = null;
+    messages.innerHTML = '';
+    addMsg("Hi! I'm the <strong>Trust Growth Hair Advisor</strong>. I'll help you pick the right routine in a few quick questions.", 'bot');
+    askConcern();
+  }
+
+  function askConcern() {
+    addMsg("What's your main hair concern right now?", 'bot');
+    setActions([
+      { label: 'Hair fall / weak roots', onClick: () => pickConcern('fall') },
+      { label: 'Dandruff / dry scalp', onClick: () => pickConcern('dandruff') },
+      { label: 'Dull / frizzy hair', onClick: () => pickConcern('dull') },
+      { label: 'General hair care', onClick: () => pickConcern('general') }
+    ]);
+  }
+  function pickConcern(v) {
+    state.concern = v;
+    const labels = { fall: 'Hair fall / weak roots', dandruff: 'Dandruff / dry scalp', dull: 'Dull / frizzy hair', general: 'General hair care' };
+    addMsg(labels[v], 'user');
+    clearActions();
+    askGoal();
+  }
+  function askGoal() {
+    addMsg("What are you looking for?", 'bot');
+    setActions([
+      { label: 'A complete routine', onClick: () => pickGoal('complete') },
+      { label: 'Just an oil', onClick: () => pickGoal('oil') },
+      { label: 'Just a shampoo', onClick: () => pickGoal('shampoo') }
+    ]);
+  }
+  function pickGoal(v) {
+    state.goal = v;
+    const labels = { complete: 'A complete routine', oil: 'Just an oil', shampoo: 'Just a shampoo' };
+    addMsg(labels[v], 'user');
+    clearActions();
+    askPreference();
+  }
+  function askPreference() {
+    addMsg("Last one — what matters most to you?", 'bot');
+    setActions([
+      { label: 'Best results (recommended)', onClick: () => pickPreference('results') },
+      { label: 'Best value / bundle', onClick: () => pickPreference('value') },
+      { label: 'Lowest price to start', onClick: () => pickPreference('starter') }
+    ]);
+  }
+  function pickPreference(v) {
+    state.preference = v;
+    const labels = { results: 'Best results', value: 'Best value / bundle', starter: 'Lowest price to start' };
+    addMsg(labels[v], 'user');
+    clearActions();
+    recommend();
+  }
+
+  function recommend() {
+    const r = getRecommendation(state);
+    addMsg("Based on your answers, here's my recommendation:", 'bot');
+    const card = document.createElement('div');
+    card.className = 'advisor-result-card';
+    card.innerHTML =
+      '<div class="advisor-result-card__label">Recommended for you</div>' +
+      '<div class="advisor-result-card__title"></div>' +
+      '<div class="advisor-result-card__price"></div>' +
+      '<div class="advisor-result-card__reason"></div>' +
+      '<div class="advisor-result-card__actions">' +
+        '<a class="advisor-result-card__btn advisor-result-card__btn--primary" target="_blank" rel="noopener">Buy Now</a>' +
+        '<a class="advisor-result-card__btn advisor-result-card__btn--secondary" href="https://wa.me/919768244679" target="_blank" rel="noopener">Ask on WhatsApp</a>' +
+      '</div>' +
+      '<button type="button" class="advisor-restart">Start over</button>';
+    card.querySelector('.advisor-result-card__title').textContent = r.name;
+    card.querySelector('.advisor-result-card__price').textContent = r.price;
+    card.querySelector('.advisor-result-card__reason').textContent = r.reason;
+    const buy = card.querySelector('.advisor-result-card__btn--primary');
+    buy.href = r.link;
+    buy.addEventListener('click', () => track('advisor_buy_click', { product: r.name }));
+    card.querySelector('.advisor-restart').addEventListener('click', start);
+    messages.appendChild(card);
+    messages.scrollTop = messages.scrollHeight;
+    track('advisor_recommendation', { product: r.name, concern: state.concern, goal: state.goal, preference: state.preference });
+  }
+
+  function getRecommendation(s) {
+    // Value bundles
+    if (s.preference === 'value') {
+      if (s.goal === 'oil') return { name: 'Double Hair Oil Combo', price: '₹599', link: 'https://rzp.io/rzp/HicBCJv', reason: 'Two bottles of herbal hair oil give you a longer, consistent routine and save ₹99 compared to buying separately.' };
+      if (s.goal === 'shampoo') return { name: 'Double Shampoo Combo', price: '₹499', link: 'https://rzp.io/rzp/cQG4PyH', reason: 'Two shampoo bottles keep your gentle cleansing routine going longer and save you ₹99.' };
+      return { name: '2X Hair Care Combo', price: '₹999', link: 'https://rzp.io/rzp/nxRkXcey', reason: 'The best-value full ritual: 2 oils + 2 shampoos. Ideal for consistent care with the biggest savings (₹297).' };
+    }
+    // Starter / lowest price
+    if (s.preference === 'starter') {
+      if (s.goal === 'shampoo' || s.concern === 'dandruff') return { name: 'Herbal Shampoo', price: '₹299', link: 'https://rzp.io/rzp/AkCKSkI', reason: 'A gentle sulphate-free cleanser — a great low-risk way to start. For scalp dryness/dandruff, pair with oil later for best results.' };
+      if (s.goal === 'oil' || s.concern === 'fall') return { name: 'Herbal Hair Oil', price: '₹349', link: 'https://rzp.io/rzp/qvbXqNGf', reason: 'A nourishing herbal oil focused on scalp massage and root care — the best single-product start for hair fall concerns.' };
+      return { name: 'Herbal Hair Oil', price: '₹349', link: 'https://rzp.io/rzp/qvbXqNGf', reason: 'A simple, affordable way to begin your herbal hair-care routine. You can add the shampoo anytime for a complete ritual.' };
+    }
+    // Best results (default)
+    if (s.goal === 'oil') return { name: 'Herbal Hair Oil', price: '₹349', link: 'https://rzp.io/rzp/qvbXqNGf', reason: 'Perfect if you want to focus on scalp nourishment. Massage 2–3 times a week for best consistency.' };
+    if (s.goal === 'shampoo') return { name: 'Herbal Shampoo', price: '₹299', link: 'https://rzp.io/rzp/AkCKSkI', reason: 'A gentle cleanser for regular use. For stronger results, consider pairing it with our Herbal Hair Oil.' };
+    return { name: 'Ultimate Combo Pack', price: '₹549', link: 'https://rzp.io/rzp/SVVHpEZ', reason: 'Our most recommended choice. Oil nourishes the scalp, shampoo cleanses gently — together they form a complete, consistent ritual. You also save ₹99.' };
+  }
+}
+
+document.addEventListener('DOMContentLoaded', initHairAdvisor);
