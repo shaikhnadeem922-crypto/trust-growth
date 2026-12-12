@@ -30,7 +30,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const linkPath = normalizePath(new URL(href, window.location.origin).pathname);
     const isActive =
       linkPath === currentPath ||
-      (currentPath === "/" && linkPath === "/index.html");
+      (currentPath === "/" && linkPath === "/index.html") ||
+      linkPath === currentPath + "/index.html" ||
+      (linkPath === "/blog/index.html" && currentPath.startsWith("/blog"));
 
     if (isActive) {
       link.classList.add("active");

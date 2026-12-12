@@ -1101,7 +1101,7 @@ footer a { text-decoration: none; }
   .featured-guide { grid-template-columns: 360px minmax(0, 1fr); }
 }
 .featured-guide__media { background: #f3eee7; max-height: 420px; overflow: hidden; }
-.featured-guide__media img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; display: block; }
+.featured-guide__media img { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
 .featured-guide__body { padding: 32px 32px 34px; display: flex; flex-direction: column; align-items: flex-start; }
 @media (max-width: 640px) { .featured-guide__body { padding: 24px 20px 26px; } }
 .featured-guide__body h2 {
@@ -1153,8 +1153,8 @@ footer a { text-decoration: none; }
   border-color: #cfe0ca;
   box-shadow: 0 20px 40px -24px rgba(44, 94, 47, .32);
 }
-.guide-card__media { aspect-ratio: 16 / 10; overflow: hidden; background: #f3eee7; }
-.guide-card__media img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; display: block; }
+.guide-card__media { aspect-ratio: 4 / 5; overflow: hidden; background: #f3eee7; }
+.guide-card__media img { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
 .guide-card__body { padding: 20px 20px 22px; display: flex; flex-direction: column; flex: 1; }
 .guide-card__cat {
   font-size: 10.5px;
@@ -1248,14 +1248,15 @@ footer a { text-decoration: none; }
   letter-spacing: .02em;
 }
 .article__hero {
-  margin: 28px 0 0;
+  margin: 28px auto 0;
+  max-width: 440px;
+  aspect-ratio: 2 / 3;
   border-radius: 26px;
   overflow: hidden;
   background: #f3eee7;
   border: 1px solid #ece3d8;
-  max-height: 460px;
 }
-.article__hero img { width: 100%; height: 100%; max-height: 460px; object-fit: cover; object-position: center 42%; display: block; }
+.article__hero img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
 
 .article__body { padding: 34px 0 10px; }
 .article__body h2 {
@@ -1293,6 +1294,9 @@ footer a { text-decoration: none; }
 .article__body strong { color: #26372a; }
 .article__body em { font-style: italic; }
 .article__body a { color: #2c5e2f; text-decoration: underline; text-underline-offset: 2px; }
+.article__body a.btn-primary { color: #fff; text-decoration: none; }
+.article__body a.btn-secondary { color: #2c5e2f; text-decoration: none; }
+.article__body a.btn-outline-sm { color: #2c5e2f; text-decoration: none; }
 
 .article-callout {
   background: #f7f5ef;
