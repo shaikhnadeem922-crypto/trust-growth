@@ -178,13 +178,44 @@ nav a.active {
   color: #2c5e2f; background: #edf5ea; padding: 7px 10px; border-radius: 999px;
 }
 .product-badge--gold { color: #7a5a1a; background: #fbf3df; }
-.img-container { width: 100%; aspect-ratio: 1 / 1; border-radius: 20px; overflow: hidden; background: #f3eee7; }
-.img-container img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
-.product-card:hover .img-container img { transform: scale(1.03); }
-.img-container img.combo-zoom { width: 100%; height: 100%; object-fit: cover; padding: 0; background: transparent; }
-.combo-bundle-image { background: #f3eee7; }
-.combo-bundle-image img { width: 100%; height: 100%; object-fit: cover; padding: 0; transform: scale(1); filter: none; }
-.product-card:hover .combo-bundle-image img { transform: scale(1.03); }
+.img-container,
+.product-image-wrapper {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 28px;
+  overflow: hidden;
+  background: none !important;
+}
+.img-container img,
+.product-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(0.95);
+  transition: transform 0.4s ease;
+  border-radius: 28px;
+}
+.product-card:hover .img-container img {
+  transform: scale(0.99);
+}
+/* Portrait combo photography: use the image's natural shape to keep every bottle visible. */
+.combo-bundle-image {
+  aspect-ratio: 2 / 3;
+}
+.combo-bundle-image img,
+.product-card:hover .combo-bundle-image img {
+  transform: none;
+}
+.zoom-out {
+  transform: scale(0.82) !important;
+}
+.combo-zoom {
+  transition: transform 0.4s ease;
+}
+.product-card.featured:hover .combo-zoom {
+  transform: scale(1.06);
+}
 
 /* Steps */
 .step-card {
