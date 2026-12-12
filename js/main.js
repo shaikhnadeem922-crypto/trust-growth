@@ -40,8 +40,33 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
+function initProductFilters() {
+  const tabs = Array.from(document.querySelectorAll('.filter-tab[data-filter]'));
+  const cards = Array.from(document.querySelectorAll('[data-category]'));
+  if (!tabs.length || !cards.length) return;
+
+  function applyFilter(filter) {
+    tabs.forEach((tab) => {
+      const active = tab.dataset.filter === filter;
+      tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    cards.forEach((card) => {
+      const show = filter === 'all' || card.dataset.category === filter;
+      card.classList.toggle('is-hidden', !show);
+    });
+  }
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => applyFilter(tab.dataset.filter));
+  });
+}
+
   // FAQ accordion
   initFaqAccordion();
+
+  // Product category filters
+  initProductFilters();
 
   // Basic conversion tracking
   document.querySelectorAll('a[href*="wa.me"]').forEach((a) => {
