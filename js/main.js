@@ -962,27 +962,8 @@ function init3DEffects() {
     revealInView();
   }
 
-  /* ---------- Hover tilt on product + guide cards ---------- */
-  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    document.querySelectorAll('.product-card, .guide-card').forEach((card) => {
-      card.classList.add('tilt-3d');
-      card.addEventListener('mouseenter', () => {
-        card.style.transitionDelay = '0ms';
-        card.style.transition = 'transform .12s ease-out';
-      });
-      card.addEventListener('mousemove', (e) => {
-        const r = card.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width - 0.5;
-        const py = (e.clientY - r.top) / r.height - 0.5;
-        card.style.transform = 'perspective(950px) rotateX(' + (py * -7).toFixed(2) + 'deg) rotateY(' + (px * 9).toFixed(2) + 'deg) translateY(-6px)';
-      });
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = '';
-        card.style.transition = '';
-        card.style.transitionDelay = '';
-      });
-    });
-  }
+  /* Hover tilt intentionally removed: cards stay still so prices/buttons
+     remain perfectly readable. Existing CSS hover lift + image zoom remain. */
 }
 
 document.addEventListener('DOMContentLoaded', init3DEffects);
