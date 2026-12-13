@@ -929,29 +929,58 @@ function init3DEffects() {
       if (idx > 0 && idx < 6) el.style.transitionDelay = (idx * 90) + 'ms';
     });
 
+    function revealEl(el) {
+      if (el.classList.contains('is-visible')) return;
+      el.classList.add('is-visible');
+      observer.unobserve(el);
+      // Clear the reveal stagger afterwards so hover tilt is instant on every card
+      const d = parseInt(el.style.transitionDelay, 10) || 0;
+      setTimeout(() => { el.style.transitionDelay = '0ms'; }, d + 900);
+    }
+
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
+        if (entry.isIntersecting) revealEl(entry.target);
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    }, { threshold: 0, rootMargin: '0px 0px -4% 0px' });
 
     targets.forEach((el) => { el.classList.add('reveal-3d'); observer.observe(el); });
+
+    // Fallback: reveal anything that entered (or was jumped past) the viewport
+    let revealTicking = false;
+    function revealInView() {
+      revealTicking = false;
+      targets.forEach((el) => {
+        if (el.classList.contains('is-visible')) return;
+        const r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight * 0.95 && r.bottom > 0) revealEl(el);
+      });
+    }
+    window.addEventListener('scroll', () => {
+      if (!revealTicking) { revealTicking = true; requestAnimationFrame(revealInView); }
+    }, { passive: true });
+    revealInView();
   }
 
   /* ---------- Hover tilt on product + guide cards ---------- */
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     document.querySelectorAll('.product-card, .guide-card').forEach((card) => {
       card.classList.add('tilt-3d');
+      card.addEventListener('mouseenter', () => {
+        card.style.transitionDelay = '0ms';
+        card.style.transition = 'transform .12s ease-out';
+      });
       card.addEventListener('mousemove', (e) => {
         const r = card.getBoundingClientRect();
         const px = (e.clientX - r.left) / r.width - 0.5;
         const py = (e.clientY - r.top) / r.height - 0.5;
         card.style.transform = 'perspective(950px) rotateX(' + (py * -7).toFixed(2) + 'deg) rotateY(' + (px * 9).toFixed(2) + 'deg) translateY(-6px)';
       });
-      card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+        card.style.transition = '';
+        card.style.transitionDelay = '';
+      });
     });
   }
 }
