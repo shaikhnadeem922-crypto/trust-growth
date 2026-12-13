@@ -86,14 +86,14 @@ function initProductFilters() {
 // Approved customer reviews may use an image containing the feedback and leave the text field empty.
 // Set published: true only after approval; dates are optional and must be verified.
 const reviewEntries = [
-  { name: "Adv Suhail Shekason", product: "Ultimate Combo Pack", image: "images/products/one.jpg", description: "", rating: 5, date: "", feedback: "", published: true, isExample: false },
-  { name: "Shumaiza khan", product: "Ultimate Combo Pack", image: "images/products/two.jpg", description: "", rating: 4, date: "", feedback: "", published: true, isExample: false },
-  { name: "Aiman Shaikh", product: "Herbal Hair Oil, 100 ml", image: "images/products/three.jpg", description: "", rating: 5, date: "", feedback: "", published: true, isExample: false },
-  { name: "Khlida", product: "Herbal Hair Oil, 100 ml", image: "images/products/four.jpg", description: "", rating: 4, date: "", feedback: "", published: true, isExample: false },
-  { name: "Gunchan", product: "Ultimate Combo Pack", image: "images/products/five.jpg", description: "", rating: 5, date: "", feedback: "", published: true, isExample: false },
-  { name: "Rizwana ", product: "2X Hair Care Combo", image: "images/products/six.jpg", description: "", rating: 5, date: "", feedback: "", published: true, isExample: false },
-  { name: "Sajiya parween", product: "Herbal Hair Oil, 100 ml", image: "images/products/seven.jpg", description: "", rating: 4, date: "", feedback: "", published: true, isExample: false },
-  { name: "Muhammad Osama", product: "2X Hair Care Combo", image: "images/products/eight.jpg", description: "", rating: 5, date: "", feedback: "", published: true, isExample: false },
+  { name: "Adv Suhail Shekason", product: "Ultimate Combo Pack", image: "images/products/one.jpg", description: "", rating: 5, date: "", feedback: "Here comes my feedback, after a genuine usage of approx 4 months, I am very delighted by the effects of this oil. It has really boosted my hair growth and made it healthier than before. I have purchased three bottles of the oil now and even recommended it to my friends. Thank you so much, and also thanks for the complimentary soap.", published: true, isExample: false },
+  { name: "Shumaiza khan", product: "Ultimate Combo Pack", image: "images/products/two.jpg", description: "", rating: 4, date: "", feedback: "I purchased the hair oil and shampoo from Trust Growth on August 6, and I'm really happy with the results. The products are good quality and made my hair feel softer, smoother and healthier. I genuinely liked using them and had a very good experience. I would definitely recommend these products to others. Thank you, Trust Growth!", published: true, isExample: false },
+  { name: "Aiman Shaikh", product: "Herbal Hair Oil, 100 ml", image: "images/products/three.jpg", description: "", rating: 5, date: "", feedback: "Tel bahut achcha hai aur baal ke liye bahut sahi hai. Mujhe bahut fayda hua hai, do mahina se istemal kar rahi hun.", published: true, isExample: false },
+  { name: "Khlida", product: "Herbal Hair Oil, 100 ml", image: "images/products/four.jpg", description: "", rating: 4, date: "", feedback: "Bahut acha hai. Ma sha allah, meri hair growth hui hai. Thank you so much.", published: true, isExample: false },
+  { name: "Gunchan", product: "Ultimate Combo Pack", image: "images/products/five.jpg", description: "", rating: 5, date: "", feedback: "Assalam alaikum. Mujhe 4 bottle oil chahiye. 1 bottle oil use karne ke baad asar malum pada hai. Meri neighbour ko bhi fayda hua hai. Mere baal bhi jhadne kam hue hain. Main proper use nahi kar paati hun, nahi to aur bhi fark malum padta.", published: true, isExample: false },
+  { name: "Rizwana ", product: "2X Hair Care Combo", image: "images/products/six.jpg", description: "", rating: 5, date: "", feedback: "Ek bottle khatam ho gayi hai. Baal jhadna kuch kam hua hai. Wakai oil bahut acha hai. Mujhe aur mangana hai.", published: true, isExample: false },
+  { name: "Sajiya parween", product: "Herbal Hair Oil, 100 ml", image: "images/products/seven.jpg", description: "", rating: 4, date: "", feedback: "Aaj hi dono use ki hun. Shampoo bahut acha hai, same conditioner ki tarah.", published: true, isExample: false },
+  { name: "Muhammad Osama", product: "2X Hair Care Combo", image: "images/products/eight.jpg", description: "", rating: 5, date: "", feedback: "Parcel received.", published: true, isExample: false },
   { name: "Rashmi", product: "2X Hair Care Combo", image: "images/products/nine.jpg", description: "", rating: 4, date: "", feedback: "", published: true, isExample: false },
   { name: "Abhilasha Mhatre", product: "Ultimate Combo Pack", image: "images/products/ten.jpg", description: "", rating: 5, date: "", feedback: "", published: true, isExample: false }
 ];
@@ -122,6 +122,29 @@ function getReviewsForDisplay() {
   };
 }
 
+
+function openReviewLightbox(src, alt) {
+  let lb = document.getElementById('reviewLightbox');
+  if (!lb) {
+    lb = document.createElement('div');
+    lb.id = 'reviewLightbox';
+    lb.className = 'review-lightbox';
+    lb.setAttribute('role', 'dialog');
+    lb.setAttribute('aria-modal', 'true');
+    lb.setAttribute('aria-label', 'Customer review image');
+    lb.innerHTML = '<button type="button" class="review-lightbox__close" aria-label="Close image">&times;</button><img alt="">';
+    document.body.appendChild(lb);
+    lb.addEventListener('click', () => lb.classList.remove('is-open'));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lb.classList.remove('is-open'); });
+  }
+  const img = lb.querySelector('img');
+  img.src = src;
+  img.alt = alt || '';
+  lb.classList.add('is-open');
+  const btn = lb.querySelector('.review-lightbox__close');
+  if (btn) btn.focus();
+}
+
 function buildReviewCard(review) {
   const card = document.createElement("article");
   card.className = "review-slide";
@@ -143,6 +166,12 @@ function buildReviewCard(review) {
     : `Customer feedback image for ${review.product}`;
   image.loading = "lazy";
   media.appendChild(image);
+  media.setAttribute('tabindex', '0');
+  media.setAttribute('role', 'button');
+  media.setAttribute('aria-label', 'View larger review image');
+  const openLb = () => openReviewLightbox(review.image, image.alt);
+  media.addEventListener('click', openLb);
+  media.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(); } });
 
   const content = document.createElement("div");
   content.className = "review-slide-content";
@@ -820,3 +849,111 @@ function initHairAdvisor() {
 }
 
 document.addEventListener('DOMContentLoaded', initHairAdvisor);
+
+/* ==========================================================
+   3D landing experience: hero tilt + scroll rotation,
+   scroll-triggered 3D reveals, hover tilt cards.
+   Disabled entirely for prefers-reduced-motion users.
+   ========================================================== */
+function init3DEffects() {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) return;
+
+  /* ---------- Hero: mouse tilt + scroll-linked 3D rotation ---------- */
+  const scene = document.querySelector('.hero-3d-scene');
+  if (scene) {
+    const wrap = scene.querySelector('.hero-image-wrap');
+    const floats = Array.from(scene.querySelectorAll('.hero-float-card'));
+    const orbit = scene.querySelector('.hero-3d-orbit');
+    const heroSection = scene.closest('.hero-section') || scene;
+    let tiltRX = 0, tiltRY = 0, targetRX = 0, targetRY = 0;
+    let progress = 0, rafId = null;
+
+    function apply() {
+      rafId = null;
+      // ease mouse tilt toward target
+      tiltRX += (targetRX - tiltRX) * 0.12;
+      tiltRY += (targetRY - tiltRY) * 0.12;
+      const rect = heroSection.getBoundingClientRect();
+      progress = Math.min(1, Math.max(0, -rect.top / Math.max(1, rect.height)));
+      const rx = tiltRX + progress * 9;
+      const ry = tiltRY + progress * -16;
+      const sc = 1 - progress * 0.06;
+      const ty = progress * 52;
+      if (wrap) wrap.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(' + ty.toFixed(1) + 'px) scale(' + sc.toFixed(3) + ')';
+      floats.forEach((card, i) => {
+        const depth = i === 0 ? 1 : 1.5;
+        const fx = tiltRY * -2.2 * depth;
+        const fy = tiltRX * 1.8 * depth - progress * 34 * depth;
+        card.style.transform = 'translate3d(' + fx.toFixed(1) + 'px,' + fy.toFixed(1) + 'px,0)';
+      });
+      if (orbit) orbit.style.translate = '0 ' + (progress * 60).toFixed(1) + 'px';
+      if (Math.abs(targetRX - tiltRX) > 0.02 || Math.abs(targetRY - tiltRY) > 0.02) requestUpdate();
+    }
+    function requestUpdate() { if (!rafId) rafId = requestAnimationFrame(apply); }
+
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      scene.addEventListener('mousemove', (e) => {
+        const r = scene.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - 0.5;
+        const py = (e.clientY - r.top) / r.height - 0.5;
+        targetRY = px * 14;
+        targetRX = py * -10;
+        requestUpdate();
+      });
+      scene.addEventListener('mouseleave', () => { targetRX = 0; targetRY = 0; requestUpdate(); });
+    }
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', requestUpdate);
+    requestUpdate();
+  }
+
+  /* ---------- Scroll-triggered 3D reveals ---------- */
+  const revealSelector = [
+    '.section-heading', '.product-card', '.step-card', '.ritual-step', '.diff-card',
+    '.ingredient-card', '.why-panel', '.concern-card', '.trust-strip__item',
+    '.faq-item', '.guide-card', '.rel-card', '.review-slide', '.solution-card',
+    '.feature-card', '.contact-card'
+  ].join(', ');
+
+  const targets = Array.from(document.querySelectorAll(revealSelector))
+    .filter((el) => !el.closest('.advisor-panel'));
+  if (targets.length && 'IntersectionObserver' in window) {
+    // stagger siblings within each parent grid
+    const byParent = new Map();
+    targets.forEach((el) => {
+      const parent = el.parentElement;
+      if (!parent) return;
+      const idx = byParent.get(parent) || 0;
+      byParent.set(parent, idx + 1);
+      if (idx > 0 && idx < 6) el.style.transitionDelay = (idx * 90) + 'ms';
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+
+    targets.forEach((el) => { el.classList.add('reveal-3d'); observer.observe(el); });
+  }
+
+  /* ---------- Hover tilt on product + guide cards ---------- */
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll('.product-card, .guide-card').forEach((card) => {
+      card.classList.add('tilt-3d');
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - 0.5;
+        const py = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = 'perspective(950px) rotateX(' + (py * -7).toFixed(2) + 'deg) rotateY(' + (px * 9).toFixed(2) + 'deg) translateY(-6px)';
+      });
+      card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+    });
+  }
+}
+
+document.addEventListener('DOMContentLoaded', init3DEffects);
