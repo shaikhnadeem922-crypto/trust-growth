@@ -116,8 +116,8 @@ nav a.active {
   border: 1px solid #edf2ea;
   backdrop-filter: blur(6px);
 }
-.hero-float-card--top { top: 7%; right: -18px; left: auto; }
-.hero-float-card--bottom { bottom: 7%; left: -18px; right: auto; }
+.hero-float-card--top { top: -16px; right: -10px; left: auto; }
+.hero-float-card--bottom { bottom: -14px; left: -10px; right: auto; }
 @media (max-width: 1023px) {
   .hero-float-card { display: none; }
 }
@@ -1538,3 +1538,58 @@ footer a { text-decoration: none; }
   display: grid; place-items: center;
 }
 .review-lightbox__close:hover { background: rgba(255,255,255,0.22); }
+
+
+/* PDP pack selector pills */
+.pack-pills {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin-top: 20px;
+}
+.pack-pill {
+  display: inline-flex; align-items: center;
+  border: 1.5px solid #dfe4d8; background: #fff;
+  color: #39543a; font-size: 12.5px; font-weight: 700;
+  padding: 9px 15px; border-radius: 999px;
+  text-decoration: none;
+  transition: border-color .18s ease, background .18s ease, color .18s ease;
+}
+.pack-pill:hover { border-color: #9fbc9f; background: #f4faf2; }
+.pack-pill.is-active {
+  background: #2c5e2f; border-color: #2c5e2f; color: #fff;
+  box-shadow: 0 6px 14px rgba(44, 94, 47, 0.2);
+}
+
+/* PDP ingredient transparency panel */
+.transparency-grid {
+  display: grid; gap: 16px; margin-top: 26px;
+}
+@media (min-width: 760px) { .transparency-grid { grid-template-columns: 1fr 1fr; } }
+.transparency-card {
+  background: #fff; border: 1px solid #ece3d8;
+  border-radius: 20px; padding: 22px 22px 10px;
+}
+.transparency-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem; color: #22301f;
+  margin: 0 0 12px;
+}
+.transparency-card h3.transparency-sub { margin-top: 16px; }
+.transparency-list { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 9px; }
+.transparency-list li { display: flex; flex-direction: column; gap: 1px; font-size: 13.5px; }
+.transparency-list strong { color: #2c5e2f; font-size: 13.5px; }
+.transparency-list span { color: #68776a; font-size: 12.5px; line-height: 1.5; }
+.transparency-list--no strong { color: #9a5a3c; }
+
+/* PDP reviews */
+.pdp-reviews-grid {
+  display: grid; gap: 16px; margin-top: 28px;
+}
+@media (min-width: 760px) { .pdp-reviews-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pdp-review-card {
+  background: #f6faf4; border: 1px solid #dbe7d6;
+  border-radius: 20px; padding: 22px 22px 18px;
+  display: flex; flex-direction: column;
+}
+.pdp-review-stars { color: #d99a2b; letter-spacing: .12em; font-size: 14px; }
+.pdp-review-text { font-size: 14.5px; line-height: 1.7; color: #3f5240; margin: 10px 0 14px; flex: 1; }
+.pdp-review-name { font-family: 'Playfair Display', serif; font-weight: 700; color: #22301f; font-size: 15px; margin: 0; }
