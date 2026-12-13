@@ -911,7 +911,7 @@ function init3DEffects() {
   /* ---------- Scroll-triggered 3D reveals ---------- */
   const revealSelector = [
     '.section-heading', '.product-card', '.step-card', '.ritual-step', '.diff-card',
-    '.ingredient-card', '.why-panel', '.concern-card', '.trust-strip__item',
+    '.ingredient-card', '.why-panel', '.savings-strip', '.concern-card', '.trust-strip__item',
     '.faq-item', '.guide-card', '.rel-card', '.review-slide', '.solution-card',
     '.feature-card', '.contact-card'
   ].join(', ');
